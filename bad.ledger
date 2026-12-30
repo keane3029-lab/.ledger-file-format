@@ -1,1 +1,2 @@
+# this file is broken on purpose, to test the parser's error message (bad line is line 2).
 2026-12-27 12.3.4 test invalid
