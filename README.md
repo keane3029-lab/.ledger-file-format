@@ -37,10 +37,15 @@ It prints one line per month with the net total, then a balance line:
 balance  +334.50
 ```
 
-If a line is invalid, the parser exits with code 1 and reports the line number and the raw line.
+If a line is invalid, the parser exits with code 1 and reports the line number and the raw line. It also says that nothing in the file was changed, because the parser only reads files:
+
+```
+couldn't read line 2 of bad.ledger: '2026-12-27 12.3.4 test invalid'
+nothing in the file was changed. fix this line and run it again.
+```
 
 ## Files
 
 - `money.ledger`: example file from the spec
-- `bad.ledger`: a file with one malformed line, for testing error handling
+- `bad.ledger`: a file with one malformed line, for testing error handling. The comment at the top says the file is broken on purpose.
 - `ledger.py`: reference parser
