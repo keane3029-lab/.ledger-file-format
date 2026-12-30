@@ -20,7 +20,9 @@ def parse(path):
                 continue
             m = LINE_RE.match(stripped)
             if not m:
-                raise LedgerError(f"line {lineno}: invalid entry: {line!r}")
+                raise LedgerError(
+                    f"couldn't read line {lineno} of {path}: {line!r}"
+                )
             date, amount, desc = m.groups()
             entries.append((date, Decimal(amount), desc))
     return entries
@@ -44,5 +46,6 @@ if __name__ == "__main__":
     try:
         print(summary(parse(sys.argv[1])))
     except LedgerError as e:
-        print(f"error: {e}", file=sys.stderr)
+        print(f"{e}", file=sys.stderr)
+        print("nothing in the file was changed. fix this line and run it again.", file=sys.stderr)
         sys.exit(1)
