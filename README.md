@@ -1,0 +1,46 @@
+# .ledger
+
+A plain-text file format for money in and money out. Spec version 0.1.
+
+## Format
+
+- One entry per line. Blank lines are ignored.
+- Lines starting with `#` are comments and are ignored.
+- Each entry has three parts, in order:
+  1. Date in `YYYY-MM-DD` format
+  2. Signed amount: `+` for money in, `-` for money out, at most 2 decimal places (for example `+500`, `-120`, `-45.50`)
+  3. Description: everything after the amount, free text
+
+Example:
+
+```
+# december
+2026-12-28 +500 allowance
+2026-12-29 -120 snacks
+2026-12-30 -45.50 kwek kwek
+```
+
+Keep entries in date order so git diffs stay clean.
+
+## Reference parser
+
+`ledger.py` is a reference parser for the format. It is Python 3 with no dependencies and uses `Decimal` for money.
+
+```
+python ledger.py money.ledger
+```
+
+It prints one line per month with the net total, then a balance line:
+
+```
+2026-12  +334.50
+balance  +334.50
+```
+
+If a line is invalid, the parser exits with code 1 and reports the line number and the raw line.
+
+## Files
+
+- `money.ledger`: example file from the spec
+- `bad.ledger`: a file with one malformed line, for testing error handling
+- `ledger.py`: reference parser
