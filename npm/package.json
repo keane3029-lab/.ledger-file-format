@@ -1,6 +1,6 @@
 {
   "name": "ledger-file-format",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Thin wrapper around the reference parser for the plain-text .ledger file format (spec v0.1). Requires Python 3.",
   "bin": {
     "ledger": "bin/ledger.js"
