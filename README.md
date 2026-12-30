@@ -44,6 +44,24 @@ couldn't read line 2 of bad.ledger: '2026-12-27 12.3.4 test invalid'
 nothing in the file was changed. fix this line and run it again.
 ```
 
+## Download (no install needed)
+
+Each release comes with ready-to-run programs for Windows, Mac, and Linux. Go to the latest release and download the one for your system:
+
+https://github.com/keane3029-lab/.ledger-file-format/releases/latest
+
+- Windows: `ledger-windows.exe`
+- Mac: `ledger-macos`
+- Linux: `ledger-linux`
+
+Open a terminal in the folder where you saved the file, then run it with your ledger file:
+
+```
+ledger-windows.exe money.ledger
+```
+
+On Mac or Linux, run `chmod +x ledger-macos` once first, then `./ledger-macos money.ledger`. The first time you run a downloaded program, your computer may warn you that it's from an unknown developer. You can allow it in your system's security settings.
+
 ## Files
 
 - `money.ledger`: example file from the spec
