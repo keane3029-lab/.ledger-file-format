@@ -39,13 +39,37 @@ def summary(entries):
     return "\n".join(lines)
 
 
-if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("usage: python ledger.py FILE", file=sys.stderr)
-        sys.exit(2)
+def pause():
+    # a double-clicked exe closes its window the moment it exits, so hold it open
+    if getattr(sys, "frozen", False):
+        input("press Enter to close")
+
+
+def main(argv):
+    if len(argv) < 2:
+        if not getattr(sys, "frozen", False):
+            print("usage: python ledger.py FILE", file=sys.stderr)
+            return 2
+        print("usage: ledger FILE")
+        path = input("drag a .ledger file here or type its path, then press Enter: ").strip().strip("\"")
+        if not path:
+            pause()
+            return 2
+        argv = [argv[0], path]
     try:
-        print(summary(parse(sys.argv[1])))
+        print(summary(parse(argv[1])))
     except LedgerError as e:
         print(f"{e}", file=sys.stderr)
         print("nothing in the file was changed. fix this line and run it again.", file=sys.stderr)
-        sys.exit(1)
+        pause()
+        return 1
+    except OSError as e:
+        print(f"couldn't open {argv[1]!r}: {e}", file=sys.stderr)
+        pause()
+        return 1
+    pause()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
